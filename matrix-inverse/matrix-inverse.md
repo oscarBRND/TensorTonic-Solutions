@@ -62,6 +62,56 @@ $$
 
 ---
 
+## Gauss-Jordan Elimination
+
+Gauss-Jordan elimination finds the inverse of a square matrix of any size using three row operations: swapping two rows, multiplying a row by a nonzero number, and adding a multiple of one row to another row.
+
+You write $A$ and the identity side by side as the augmented matrix $[A \mid I]$, then apply row operations until the left half becomes $I$. The same operations act on the right half, so it ends up as the inverse:
+
+$$
+[A \mid I] \longrightarrow [I \mid A^{-1}]
+$$
+
+This works because every row operation is a multiplication on the left by an invertible matrix $E$. If the operations turn $A$ into $I$, then $E_k \cdots E_1 A = I$, which means $E_k \cdots E_1 = A^{-1}$. Applying those same operations to $I$ produces $A^{-1}$.
+
+### Partial Pivoting
+
+For each column, the pivot is the diagonal entry that will be scaled to 1. Choosing the remaining row with the largest absolute value in that column and swapping it into the pivot position avoids dividing by zero and keeps rounding errors small. If every remaining entry in a column is zero, no nonzero pivot exists and the matrix is singular.
+
+### Worked Example
+
+Take $A = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and form the augmented matrix:
+
+$$
+\left[\begin{array}{cc|cc} 1 & 2 & 1 & 0 \\ 3 & 4 & 0 & 1 \end{array}\right]
+$$
+
+In column 1 the largest absolute entry is 3, so swap the two rows, then divide the new first row by 3:
+
+$$
+\left[\begin{array}{cc|cc} 1 & \tfrac{4}{3} & 0 & \tfrac{1}{3} \\ 1 & 2 & 1 & 0 \end{array}\right]
+$$
+
+Subtract the first row from the second row to clear column 1:
+
+$$
+\left[\begin{array}{cc|cc} 1 & \tfrac{4}{3} & 0 & \tfrac{1}{3} \\ 0 & \tfrac{2}{3} & 1 & -\tfrac{1}{3} \end{array}\right]
+$$
+
+In column 2 the pivot is $\tfrac{2}{3}$. Multiply the second row by $\tfrac{3}{2}$, then subtract $\tfrac{4}{3}$ times it from the first row:
+
+$$
+\left[\begin{array}{cc|cc} 1 & 0 & -2 & 1 \\ 0 & 1 & \tfrac{3}{2} & -\tfrac{1}{2} \end{array}\right]
+$$
+
+The left half is now $I$, so the right half is the inverse:
+
+$$
+A^{-1} = \begin{bmatrix} -2 & 1 \\ 1.5 & -0.5 \end{bmatrix}
+$$
+
+---
+
 ## Why Inverses Matter
 
 **Solving linear systems:**
