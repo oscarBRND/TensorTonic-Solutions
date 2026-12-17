@@ -5,4 +5,5 @@ def relu(x) -> np.ndarray:
     Returns a NumPy array with the same shape as x.
     """
     x = np.asarray(x)
-    return np.where(x > 0, x, 0)
+    np.maximum(x, 0, out=x)   # modifie x directement
+    return x
