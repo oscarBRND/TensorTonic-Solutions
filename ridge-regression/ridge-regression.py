@@ -4,5 +4,9 @@ def ridge_regression(X: list, y: list, lam: float) -> list:
     """
     Returns the ridge-regression weight vector.
     """
-    X = np.asarray(X, float)
-    return np.linalg.inv(X.T @ X + lam*np.eye(len(X[0]))) @ X.T @ y 
+    n = len(X[0])
+    X = np.asarray(X)
+    y = np.asarray(y)
+    I = np.eye(n)
+
+    return (np.linalg.inv((X.T @ X + lam*I))@X.T)@y
